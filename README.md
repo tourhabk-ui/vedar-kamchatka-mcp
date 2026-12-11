@@ -30,7 +30,7 @@ The six request tools are:
 
 To try a write-type call without storing anything or notifying anyone, pass `test: true`. The examples in this repository use a dry run only.
 
-`make_trip_plan` and `edit_trip_plan` save an anonymous plan draft for 7 days. They do not take a name or phone, and no person receives the draft. `get_request_status` and `change_request` work with the status key returned for a request; `change_request` cancels a tour request or moves it to another date, and only when the person asks.
+`make_trip_plan` and `edit_trip_plan` save an anonymous plan draft for 7 days. They do not take a name or phone, and no person receives the draft. `get_request_status` and `change_request` work with the status key returned for a request; `change_request` only returns a Vedar link for cancelling a tour request or moving it to another date: the person confirms there, and only when they ask.
 
 ## How the pieces fit together
 
@@ -55,7 +55,7 @@ flowchart LR
 - Transport: [streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http), no authentication
 - Docs: [https://vedarai.ru/mcp](https://vedarai.ru/mcp)
 
-A live `initialize` call on 13 November 2026 returned protocol version `2025-03-26`, server name `vedar-mcp`, title «Ведар — Камчатка», version `2.10.1`. A live `tools/list` call returned the 25 tools listed below. Send `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
+A live `initialize` call on 12 December 2026 returned protocol version `2025-03-26`, server name `vedar-mcp`, title «Ведар — Камчатка», version `2.10.3`. A live `tools/list` call returned the 26 tools listed below. Send `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
 
 ### Connect from Claude Desktop or Cursor
 
@@ -128,7 +128,7 @@ curl -sS https://vedarai.ru/api/mcp \
 
 ## Open A2A agent
 
-- Agent card: [https://vedarai.ru/.well-known/agent-card.json](https://vedarai.ru/.well-known/agent-card.json) (version `2.10.1` when last fetched)
+- Agent card: [https://vedarai.ru/.well-known/agent-card.json](https://vedarai.ru/.well-known/agent-card.json) (version `2.10.3` when last fetched on 12 December 2026)
 - JSON-RPC endpoint: `https://vedarai.ru/api/a2a`
 - Required header: `A2A-Version: 1.0`
 - There is also an HTTP+JSON interface at `https://vedarai.ru/api/a2a/v1` (same protocol version). The examples below use JSON-RPC.
@@ -175,7 +175,7 @@ A successful dry run completes the task and says the request was not recorded (`
 
 ## Tools on the live server
 
-These names come from a live `tools/list` call (25 tools, version `2.10.1`). Use them as-is.
+These names come from a live `tools/list` call (26 tools, version `2.10.3`). Use them as-is.
 
 **Catalogue and facts**
 
@@ -191,6 +191,7 @@ These names come from a live `tools/list` call (25 tools, version `2.10.1`). Use
 - `get_guardian_context` — safety context for a place or route (`place` required)
 - `get_weather` — daily forecast (Open-Meteo)
 - `get_volcano_status` — KVERT aviation code and KB GS RAS seismicity
+- `get_flight_board` — Yelizovo airport (PKC) board snapshot from pkc.aero: delayed and cancelled flights, or one flight by number (optional `scope: "all"` adds current departures and arrivals)
 - `safety_status` — regional safety alerts
 - `search`, `fetch` — search and fetch portal pages
 
@@ -203,7 +204,7 @@ These names come from a live `tools/list` call (25 tools, version `2.10.1`). Use
 
 - `create_trip_request`, `create_lead`, `create_booking_request`, `create_stay_request`, `request_charter`, `create_car_rental_request`
 - `get_request_status` — status by key
-- `change_request` — cancel a tour request or move it to another date, only when the person asks (`test: true` for a dry run)
+- `change_request` — cancel or move a tour request, only when the person asks; returns a Vedar link, the person confirms there (`test: true` for a dry run)
 
 ## Examples in this repository
 
