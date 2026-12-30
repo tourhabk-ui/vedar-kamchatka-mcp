@@ -55,7 +55,7 @@ flowchart LR
 - Transport: [streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http), no authentication
 - Docs: [https://vedarai.ru/mcp](https://vedarai.ru/mcp)
 
-A live `initialize` call on 12 December 2026 returned protocol version `2025-03-26`, server name `vedar-mcp`, title «Ведар — Камчатка», version `2.10.3`. A live `tools/list` call returned the 26 tools listed below. Send `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
+A live `initialize` call on 30 December 2026 returned protocol version `2025-03-26`, server name `vedar-mcp`, title «Ведар — Камчатка», version `2.10.3`. A live `tools/list` call returned the 27 tools listed below. Send `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
 
 ### Connect from Claude Desktop or Cursor
 
@@ -175,7 +175,7 @@ A successful dry run completes the task and says the request was not recorded (`
 
 ## Tools on the live server
 
-These names come from a live `tools/list` call (26 tools, version `2.10.3`). Use them as-is.
+These names come from a live `tools/list` call (27 tools, version `2.10.3`). Use them as-is.
 
 **Catalogue and facts**
 
@@ -192,6 +192,7 @@ These names come from a live `tools/list` call (26 tools, version `2.10.3`). Use
 - `get_weather` — daily forecast (Open-Meteo)
 - `get_volcano_status` — KVERT aviation code and KB GS RAS seismicity
 - `get_flight_board` — Yelizovo airport (PKC) board snapshot from pkc.aero: delayed and cancelled flights, or one flight by number (optional `scope: "all"` adds current departures and arrivals)
+- `get_events` — sports events by day from the open data of sport41.ru: time, venue, free or paid (optional `date_from`, `date_to`, `query`, `free`); no concerts or exhibitions
 - `safety_status` — regional safety alerts
 - `search`, `fetch` — search and fetch portal pages
 
